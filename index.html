@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kulaklık Risk — 2 dakikada risk profili</title>
+  <meta name="description" content="Basit sorularla kulaklık kullanım riskini hesapla, bilinçlen ve kişisel öneriler al. Teşhis/tedavi değildir." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2e;
+      --muted:#8ea2c6;
+      --text:#e8f0ff;
+      --accent:#49d3ff;
+      --accent2:#7c5cff;
+      --danger:#ff4d6d;
+      --ok:#3ddc97;
+      --warn:#ffcc00;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{padding:0;margin:0}
+    body{
+      font-family:var(--font);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(73,211,255,.14), transparent 55%),
+        radial-gradient(900px 500px at 85% 15%, rgba(124,92,255,.14), transparent 55%),
+        radial-gradient(900px 500px at 40% 90%, rgba(61,220,151,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    p{color:rgba(232,240,255,.88);line-height:1.65}
+    small{color:rgba(232,240,255,.72)}
+    ul{margin:0;padding-left:18px}
+    li{margin:.35rem 0;color:rgba(232,240,255,.88)}
+
+    .container{
+      max-width:var(--max);
+      margin:0 auto;
+      padding: 28px 18px 70px;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px 0 10px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      display:inline-flex;width:34px;height:34px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(135deg, rgba(73,211,255,.18), rgba(124,92,255,.14));
+      align-items:center;justify-content:center;
+      font-weight:900;
+    }
+    .badge{
+      font-size:12px;
+      padding:3px 8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      color:rgba(232,240,255,.80);
+      background:rgba(255,255,255,.04);
+    }
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap}
+    .navlinks a{
+      color:rgba(232,240,255,.86);
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06)}
+    .navlinks a.active{
+      border-color:rgba(73,211,255,.30);
+      background:rgba(73,211,255,.08);
+    }
+
+    .hero{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 18px;
+    }
+    @media(max-width:920px){ .hero{grid-template-columns:1fr} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .card h1,.card h2,.card h3{margin:0 0 10px}
+    .card h1{font-size:38px;line-height:1.1}
+    @media(max-width:520px){ .card h1{font-size:30px;} }
+
+    .kpis{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+    @media(max-width:680px){ .kpis{grid-template-columns:1fr;} }
+    .kpi{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(0,0,0,.15);
+    }
+    .kpi strong{display:block;font-size:14px}
+    .kpi span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:800;
+    }
+    .btn:hover{background:rgba(255,255,255,.08)}
+    .btn.primary{
+      border-color:rgba(73,211,255,.35);
+      background: linear-gradient(135deg, rgba(73,211,255,.16), rgba(124,92,255,.12));
+    }
+    .btn.danger{
+      border-color:rgba(255,77,109,.40);
+      background:rgba(255,77,109,.10);
+    }
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:920px){ .grid2{grid-template-columns:1fr} }
+
+    .hr{height:1px;background:var(--border);margin:14px 0}
+
+    .progress{
+      height:10px;border-radius:999px; overflow:hidden;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.20);
+    }
+    .progress > div{
+      height:100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width:0%;
+    }
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:7px 10px;
+      background:rgba(0,0,0,.18);
+      color:rgba(232,240,255,.88);
+      font-size:13px;
+    }
+    .options{display:grid;gap:10px;margin-top:10px}
+    .option{
+      text-align:left;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.15);
+      cursor:pointer;
+      font-weight:800;
+    }
+    .option:hover{background:rgba(255,255,255,.06)}
+    .option.selected{outline: 2px solid rgba(73,211,255,.55); background: rgba(73,211,255,.08);}
+
+    .tag{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:6px 10px;border-radius:999px;font-size:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+    }
+    .tag.ok{border-color:rgba(61,220,151,.45); background:rgba(61,220,151,.10)}
+    .tag.warn{border-color:rgba(255,204,0,.55); background:rgba(255,204,0,.10)}
+    .tag.danger{border-color:rgba(255,77,109,.55); background:rgba(255,77,109,.12)}
+
+    .gaugeBox{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:14px;
+      background:rgba(0,0,0,.18);
+    }
+    .gaugeTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .gaugeScore{font-size:46px;font-weight:900;line-height:1}
+    .muted{color:rgba(232,240,255,.75)}
+    .callout{
+      border-radius: var(--radius);
+      padding:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+    }
+    .callout.ok{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.10)}
+    .callout.warn{border-color:rgba(255,204,0,.55);background:rgba(255,204,0,.10)}
+    .callout.danger{border-color:rgba(255,77,109,.55);background:rgba(255,77,109,.12)}
+    .callout.info{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+
+    .table{
+      width:100%;
+      border-collapse:separate;border-spacing:0;
+      border:1px solid var(--border);
+      border-radius:14px; overflow:hidden;
+    }
+    .table th,.table td{
+      padding:10px 12px;
+      border-bottom:1px solid var(--border);
+      vertical-align:top;
+    }
+    .table th{background:rgba(255,255,255,.05); text-align:left}
+    .table tr:last-child td{border-bottom:none}
+
+    .footer{
+      margin-top:26px;
+      color:rgba(232,240,255,.70);
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      border-top:1px solid var(--border);
+      padding-top:16px;
+    }
+    .footer a{color:rgba(232,240,255,.85);text-decoration:underline;text-underline-offset:3px}
+
+    /* Pages */
+    .page{display:none}
+    .page.active{display:block}
+
+    @media print{
+      body{background:white;color:black}
+      .noPrint{display:none !important}
+      .card,.gaugeBox{box-shadow:none}
+      .option, .btn{border-color:#ddd !important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="nav noPrint">
+      <div class="brand">
+        <span class="logo">👂</span>
+        <div style="display:grid;line-height:1.1">
+          <span>Kulaklık Risk</span>
+          <small style="color:rgba(232,240,255,.70)">2 dakikada risk profili</small>
+        </div>
+        <span class="badge">v1</span>
+      </div>
+      <nav class="navlinks" id="navlinks">
+        <a href="#/" data-route="/" class="active">Ana Sayfa</a>
+        <a href="#/test" data-route="/test">Test</a>
+        <a href="#/knowledge" data-route="/knowledge">Bilgi Merkezi</a>
+        <a href="#/faq" data-route="/faq">SSS</a>
+      </nav>
+    </header>
+
+    <!-- HOME -->
+    <main class="page active" id="page-home">
+      <section class="hero">
+        <div class="card">
+          <h1>2 dakikada kulaklık riskini ölç, işitmeni koru.</h1>
+          <p>
+            Bu site <strong>teşhis koymaz</strong>. Kulaklık kullanım alışkanlıkların üzerinden
+            bir <strong>risk profili</strong> çıkarır; seni bilinçlendirir ve net öneriler verir.
+          </p>
+
+          <div class="btnrow">
+            <button class="btn primary" id="startTestBtn">Riskimi Hesapla →</button>
+            <button class="btn" id="goKnowledgeBtn">Bilgi Merkezine Git</button>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <strong>Hızlı</strong>
+              <span>11 soru, ~2 dakika</span>
+            </div>
+            <div class="kpi">
+              <strong>Açıklanabilir</strong>
+              <span>Skoru artıran 3 ana faktör</span>
+            </div>
+            <div class="kpi">
+              <strong>Uygulanabilir</strong>
+              <span>Bugün + 7 günlük mini plan</span>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <small>
+            Not: Sonuçlar genel bilgilendirme amaçlıdır. Kulak ağrısı, belirgin işitme azalması veya kalıcı çınlama varsa profesyonel destek al.
+          </small>
+        </div>
+
+        <aside class="card">
+          <h2>Ne ölçüyoruz?</h2>
+          <p>Üç boyutta topluyoruz:</p>
+          <ul>
+            <li><strong>Maruziyet:</strong> süre, ses seviyesi, ortam, kulaklık tipi, mola</li>
+            <li><strong>Belirti:</strong> çınlama, dolgunluk/uğultu, konuşmayı ayırt etme</li>
+            <li><strong>Davranış:</strong> uyurken dinleme, kesintisiz uzun seans</li>
+          </ul>
+          <div class="hr"></div>
+          <p><strong>Hedef:</strong> Skoru düşürmek için en büyük kaldıraçları bulmak.</p>
+          <div class="btnrow">
+            <button class="btn" id="goFaqBtn">Sık Sorulanlar</button>
+            <button class="btn" id="goTermsBtn">Sorumluluk Reddi</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- TEST -->
+    <main class="page" id="page-test">
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div class="pill" id="stepPill">Soru 1 / 11</div>
+          <div style="min-width:220px;flex:1">
+            <div class="progress" aria-label="progress"><div id="progressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <h2 id="qTitle">Soru</h2>
+        <p class="muted" id="qSubtitle" style="margin-top:0"></p>
+
+        <div class="options" id="options"></div>
+
+        <div class="hr"></div>
+
+        <div class="btnrow">
+          <button class="btn" id="backBtn">← Geri</button>
+          <button class="btn primary" id="nextBtn" disabled>Devam →</button>
+        </div>
+
+        <div class="hr"></div>
+        <small>
+          Bu test genel bilgilendirme içindir. Şiddetli ağrı, belirgin işitme azalması veya kalıcı çınlama varsa profesyonel destek al.
+        </small>
+      </section>
+    </main>
+
+    <!-- RESULT -->
+    <main class="page" id="page-result">
+      <section class="grid2">
+        <div class="card">
+          <div class="gaugeBox">
+            <div class="gaugeTop">
+              <div>
+                <div class="gaugeScore" id="scoreNum">0</div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                  <strong id="scoreLabel">Düşük Risk</strong>
+                  <span class="tag ok" id="scoreTag">Düşük Risk</span>
+                </div>
+              </div>
+
+              <div style="min-width:240px">
+                <div class="progress" aria-label="total risk"><div id="totalBar"></div></div>
+                <small id="breakdownLine">Maruziyet 0/60 • Belirti 0/30 • Davranış 0/10</small>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <p id="scoreBlurb" style="margin-top:0"></p>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap" id="drivers"></div>
+
+            <div class="btnrow noPrint">
+              <button class="btn" id="printBtn">PDF / Yazdır</button>
+              <button class="btn" id="restartBtn">Testi Tekrarla</button>
+            </div>
+            <small class="noPrint">
+              “PDF / Yazdır” tarayıcının yazdırma ekranını açar. “PDF olarak kaydet” ile indirebilirsin.
+            </small>
+          </div>
+
+          <div class="callout info" id="todayBox" style="margin-top:14px">
+            <h3 style="margin:0 0 8px">Bugün yapılacak 3–4 hareket</h3>
+            <ul id="todayActions"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>7 Günlük Mini Plan</h2>
+          <p style="margin-top:0">
+            Amaç: tek seferde “mükemmel” olmak değil; <strong>en büyük risk kaldıraçlarını</strong> standartlaştırmak.
+          </p>
+
+          <table class="table" id="planTable">
+            <thead>
+              <tr><th>Gün</th><th>Uygulama</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="hr"></div>
+
+          <div class="callout info">
+            <h3 style="margin:0 0 8px">Kırmızı bayraklar (ciddiye al)</h3>
+            <ul id="redFlags"></ul>
+            <p style="margin-bottom:0">
+              Bu maddeler tıbbi teşhis değildir. Ama <strong>“görmezden gelme”</strong> kategorisidir.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+          <div class="btnrow noPrint">
+            <button class="btn primary" id="goKnowledgeFromResult">Bilgi Merkezinde Derinleş</button>
+            <button class="btn" id="goFaqFromResult">SSS</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- KNOWLEDGE -->
+    <main class="page" id="page-knowledge">
+      <section class="card">
+        <h1>Bilgi Merkezi</h1>
+        <p style="margin-top:0">
+          Kısa, net, uygulanabilir içerikler. Bu sayfalar tıbbi danışmanlık yerine geçmez; farkındalık amaçlıdır.
+        </p>
+
+        <div class="hr"></div>
+
+        <div id="articleList" style="display:grid;gap:12px"></div>
+      </section>
+
+      <section class="card" id="articleView" style="margin-top:14px;display:none">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <h2 id="articleTitle" style="margin-bottom:6px">Başlık</h2>
+          <span class="pill" id="articleMeta">⏱️ 4 dk • Güncelleme: 2026-02-20</span>
+        </div>
+        <p id="articleExcerpt" style="margin-top:0"></p>
+
+        <div class="hr"></div>
+        <div id="articleSections"></div>
+
+        <div class="hr"></div>
+        <div class="btnrow">
+          <button class="btn" id="backToArticles">← Bilgi Merkezine Dön</button>
+          <button class="btn primary" id="goTestFromArticles">Riskimi Hesapla</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAQ -->
+    <main class="page" id="page-faq">
+      <section class="card">
+        <h1>Sık Sorulan Sorular</h1>
+        <div class="hr"></div>
+
+        <h3>Bu test tıbbi mi? Teşhis koyuyor mu?</h3>
+        <p>
+          Hayır. Bu test tıbbi teşhis/tedavi sunmaz. Alışkanlıkların risk profilini çıkarıp farkındalık oluşturur.
+          Belirtiler sürüyorsa bir uzmana danışmak en güvenli yoldur.
+        </p>
+
+        <h3>Skor ne kadar doğru?</h3>
+        <p>
+          Skor, “kullanım alışkanlıkları” üzerinden yaklaşık bir risk göstergesidir.
+          Ses şiddeti cihazdan cihaza ve ortamdan ortama değişir; bu yüzden skoru “kesin ölçüm” gibi düşünme.
+        </p>
+
+        <h3>Skoru en hızlı ne düşürür?</h3>
+        <ul>
+          <li>Süreyi azaltmak</li>
+          <li>Ses seviyesini düşürmek</li>
+          <li>Gürültülü ortamda dinleme alışkanlığını değiştirmek (ortam/izolasyon)</li>
+          <li>Molaları standartlaştırmak</li>
+        </ul>
+
+        <h3>Sonuçlarım kaydediliyor mu?</h3>
+        <p>
+          Bu sürümde sonuçlar yalnızca <strong>tarayıcında</strong> tutulur (localStorage). Sunucuya gönderilmez.
+          İstersen “PDF/Yazdır” ile kaydedebilirsin.
+        </p>
+
+        <div class="hr"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="goTestFromFaq">Testi Başlat</button>
+          <button class="btn" id="goPrivacyFromFaq">Gizlilik & KVKK</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- PRIVACY -->
+    <main class="page" id="page-privacy">
+      <section class="card">
+        <h1>Gizlilik & KVKK Bilgilendirmesi</h1>
+        <p style="margin-top:0">
+          Bu metin bir <strong>şablondur</strong>. Yayına almadan önce kendi işletme bilgilerin ve süreçlerinle uyumlu hale getir.
+        </p>
+
+        <div class="hr"></div>
+
+        <h3>1) Toplanan veriler</h3>
+        <ul>
+          <li>Bu sürümde test yanıtları yalnızca cihazındaki tarayıcı belleğinde tutulur (localStorage).</li>
+          <li>Sunucu tarafına otomatik veri gönderimi yapılmaz.</li>
+        </ul>
+
+        <h3>2) Çerezler</h3>
+        <p>
+          Bu sürümde zorunlu çerez kullanılmaz. Vercel/static host bazı teknik loglar üretebilir.
+          Analitik araç eklersen (GA vb.), bunu ayrıca belirtmelisin.
+        </p>
+
+        <h3>3) Amaç</h3>
+        <p>
+          Amaç; kullanıcının kulaklık kullanım alışkanlıklarına göre risk profili üretmek ve bilgilendirmektir.
+        </p>
+
+        <h3>4) Saklama süresi</h3>
+        <p>
+          Bu sürümde veriler sunucuda saklanmaz. Kullanıcı tarayıcı verilerini temizlerse sonuçlar silinir.
+        </p>
+
+        <h3>5) İletişim</h3>
+        <p>
+          Veri sorumlusu/iletişim: <strong>[Şirket/İsim]</strong> — <strong>[E-posta]</strong>
+        </p>
+
+        <div class="hr"></div>
+        <p>
+          Not: Bu sayfa hukuki danışmanlık değildir. KVKK uyumu için profesyonel danışmanlık alman önerilir.
+        </p>
+
+        <div class="btnrow">
+          <button class="btn" id="goHomeFromPrivacy">← Ana Sayfa</button>
+          <button class="btn" id="goTermsFromPrivacy">Sorumluluk Reddi</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- TERMS -->
+    <main class="page" id="page-terms">
+      <section class="card">
+        <h1>Sorumluluk Reddi</h1>
+        <p style="margin-top:0">
+          Bu platform <strong>tıbbi teşhis/tedavi</strong> sunmaz. İçerikler genel bilgilendirme amaçlıdır.
+        </p>
+
+        <div class="hr"></div>
+
+        <h3>1) Tıbbi danışmanlık değildir</h3>
+        <p>
+          Sonuçlar, kullanıcı beyanına dayalı bir risk değerlendirmesidir. Her bireyin durumu farklıdır.
+          Kulak ağrısı, belirgin işitme azalması, şiddetli veya kalıcı çınlama gibi durumlarda profesyonel destek al.
+        </p>
+
+        <h3>2) Sorumluluk sınırı</h3>
+        <p>
+          Bu sitedeki bilgilerden doğabilecek doğrudan/dolaylı sonuçlardan site sahibi sorumlu tutulamaz.
+        </p>
+
+        <h3>3) Kullanıcı sorumluluğu</h3>
+        <p>
+          Kullanıcı, burada verilen önerileri kendi şartlarına göre değerlendirmeyi ve gerekirse uzman görüşü almayı kabul eder.
+        </p>
+
+        <div class="hr"></div>
+        <div class="btnrow">
+          <button class="btn" id="goHomeFromTerms">← Ana Sayfa</button>
+          <button class="btn primary" id="goTestFromTerms">Testi Başlat</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer noPrint">
+      <div>
+        <strong>Kulaklık Risk</strong> — teşhis/tedavi sunmaz; alışkanlık bazlı farkındalık aracıdır.
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#/privacy" data-route="/privacy">Gizlilik & KVKK</a>
+        <a href="#/terms" data-route="/terms">Sorumluluk Reddi</a>
+      </div>
+    </footer>
+  </div>
+
+<script>
+/** =========================
+ *  1) SORULAR & PUANLAMA
+ *  Max: exposure 60, symptoms 30, behavior 10 -> total 100
+ *  ========================= */
+const QUESTIONS = [
+  {
+    id:"daily_minutes",
+    title:"Günlük kulaklık kullanım süren ortalama ne kadar?",
+    subtitle:"Tahmini seç. Tam dakika bilmen gerekmiyor.",
+    dim:"exposure",
+    options:[
+      {id:"0_30", label:"0–30 dakika", exp:2, drv:["Kısa günlük süre"]},
+      {id:"30_60", label:"30–60 dakika", exp:6, drv:["Orta günlük süre"]},
+      {id:"1_2h", label:"1–2 saat", exp:12, drv:["Uzun günlük süre"]},
+      {id:"2_4h", label:"2–4 saat", exp:20, drv:["Çok uzun günlük süre"]},
+      {id:"4p", label:"4+ saat", exp:28, drv:["Aşırı uzun günlük süre"]},
+    ]
+  },
+  {
+    id:"volume",
+    title:"Genelde ses seviyen hangi aralıkta?",
+    subtitle:"Kendi hissinle seç: bu bir desibel ölçümü değildir.",
+    dim:"exposure",
+    options:[
+      {id:"very_low", label:"Çok düşük", exp:2, drv:["Düşük ses"]},
+      {id:"normal", label:"Normal", exp:8, drv:["Orta ses"]},
+      {id:"high", label:"Yüksek", exp:16, drv:["Yüksek ses"]},
+      {id:"very_high", label:"Çok yüksek / bastıran", exp:24, drv:["Aşırı yüksek ses"]},
+    ]
+  },
+  {
+    id:"environment",
+    title:"Çoğunlukla hangi ortamda dinliyorsun?",
+    subtitle:"Ortam gürültüsü arttıkça insanlar sesi yükseltmeye eğilimlidir.",
+    dim:"exposure",
+    options:[
+      {id:"quiet", label:"Sessiz ortam", exp:2, drv:["Sessiz ortam"]},
+      {id:"mid", label:"Orta gürültü", exp:6, drv:["Gürültülü ortam"]},
+      {id:"noisy", label:"Gürültülü (trafik / kalabalık)", exp:12, drv:["Gürültülü ortam"]},
+      {id:"very_noisy", label:"Çok gürültülü (toplu taşıma vb.)", exp:16, drv:["Çok gürültülü ortam"]},
+    ]
+  },
+  {
+    id:"headphone_type",
+    title:"En sık hangi tür kulaklık kullanıyorsun?",
+    subtitle:"Sesin kulağa iletim biçimi riski etkileyebilir.",
+    dim:"exposure",
+    options:[
+      {id:"over", label:"Over-ear (kulağı kapatan)", exp:4, drv:["Over-ear"]},
+      {id:"on", label:"On-ear (kulağa oturan)", exp:6, drv:["On-ear"]},
+      {id:"in", label:"In-ear / silikonlu", exp:10, drv:["In-ear"]},
+      {id:"earbuds", label:"Earbuds (açık tip)", exp:8, drv:["Earbuds"]},
+    ]
+  },
+  {
+    id:"noise_cancel",
+    title:"Aktif gürültü engelleme (ANC) kullanıyor musun?",
+    subtitle:"Gürültülü ortamda sesi gereksiz yükseltmeyi azaltabilir.",
+    dim:"exposure",
+    options:[
+      {id:"yes", label:"Evet", exp:2, drv:["ANC var"]},
+      {id:"no", label:"Hayır", exp:6, drv:["ANC yok"]},
+      {id:"dontknow", label:"Bilmiyorum / emin değilim", exp:4, drv:["ANC belirsiz"]},
+    ]
+  },
+  {
+    id:"breaks",
+    title:"Düzenli mola veriyor musun?",
+    subtitle:"Uzun seansları bölmek genelde daha iyidir.",
+    dim:"exposure",
+    options:[
+      {id:"often", label:"Evet, düzenli mola veririm", exp:2, drv:["Mola var"]},
+      {id:"sometimes", label:"Bazen", exp:6, drv:["Az mola"]},
+      {id:"rare", label:"Nadiren / hiç", exp:12, drv:["Mola yok"]},
+    ]
+  },
+
+  // Symptoms (max 30)
+  {
+    id:"tinnitus",
+    title:"Kulakta çınlama yaşıyor musun?",
+    subtitle:"Çınlama özellikle sıklaşırsa uyarı işareti olabilir.",
+    dim:"symptoms",
+    options:[
+      {id:"none", label:"Yok", sym:0, drv:["Çınlama yok"]},
+      {id:"rare", label:"Ara sıra", sym:10, drv:["Çınlama ara sıra"]},
+      {id:"often", label:"Sık", sym:20, drv:["Çınlama sık"]},
+    ]
+  },
+  {
+    id:"fullness",
+    title:"Dinleme sonrası kulakta dolgunluk/uğultu oluyor mu?",
+    subtitle:"Sık oluyorsa kulağı dinlendirmek gerekebilir.",
+    dim:"symptoms",
+    options:[
+      {id:"none", label:"Yok", sym:0, drv:["Dolgunluk yok"]},
+      {id:"sometimes", label:"Bazen", sym:8, drv:["Dolgunluk bazen"]},
+      {id:"often", label:"Sık", sym:16, drv:["Dolgunluk sık"]},
+    ]
+  },
+  {
+    id:"speech",
+    title:"Kalabalıkta konuşmaları ayırt etmekte zorlanıyor musun?",
+    subtitle:"Sürekli oluyorsa değerlendirmek faydalı olabilir.",
+    dim:"symptoms",
+    options:[
+      {id:"none", label:"Yok", sym:0, drv:["Konuşma ayırma iyi"]},
+      {id:"sometimes", label:"Bazen", sym:6, drv:["Konuşma ayırma bazen zor"]},
+      {id:"often", label:"Sık", sym:12, drv:["Konuşma ayırma sık zor"]},
+    ]
+  },
+
+  // Behavior (max 10)
+  {
+    id:"sleep",
+    title:"Uyurken kulaklıkla dinleme yapıyor musun?",
+    subtitle:"Uyku sırasında uzun maruziyet riski artırabilir.",
+    dim:"behavior",
+    options:[
+      {id:"no", label:"Hayır", beh:0, drv:["Uyurken yok"]},
+      {id:"rare", label:"Nadiren", beh:3, drv:["Uyurken nadiren"]},
+      {id:"often", label:"Sık", beh:7, drv:["Uyurken sık"]},
+    ]
+  },
+  {
+    id:"long_sessions",
+    title:"Kesintisiz uzun seanslar (90+ dk) yapıyor musun?",
+    subtitle:"Kesintisiz süre uzadıkça mola ihtiyacı artar.",
+    dim:"behavior",
+    options:[
+      {id:"no", label:"Hayır", beh:0, drv:["Uzun seans yok"]},
+      {id:"sometimes", label:"Bazen", beh:3, drv:["Uzun seans bazen"]},
+      {id:"often", label:"Sık", beh:6, drv:["Uzun seans sık"]},
+    ]
+  },
+];
+
+/** =========================
+ *  2) BİLGİ MERKEZİ (mini içerikler)
+ *  ========================= */
+const ARTICLES = [
+  {
+    slug:"kulaklik-risk-nedir",
+    title:"Kulaklık riski nedir? Ne ölçüyoruz?",
+    excerpt:"Bu test teşhis koymaz; alışkanlıkların risk profilini çıkarır ve harekete geçirir.",
+    minutes:4,
+    updatedAt:"2026-02-20",
+    sections:[
+      {h:"Bu site ne yapar?", b:[
+        "Kulaklık kullanımına dair birkaç basit soruyla risk profilini çıkarır.",
+        "Skoru en çok artıran faktörleri şeffaf biçimde gösterir.",
+        "Hemen uygulanabilir öneriler ve 7 günlük mini plan sunar."
+      ]},
+      {h:"Ne yapmaz?", b:[
+        "Teşhis ve tedavi sunmaz; tıbbi danışmanlık yerine geçmez.",
+        "Kesin ölçüm iddiası taşımaz; ses şiddeti cihazdan cihaza değişebilir."
+      ]}
+    ]
+  },
+  {
+    slug:"guvenli-dinleme-aliskanliklari",
+    title:"Daha güvenli dinleme alışkanlıkları",
+    excerpt:"Sesi azalt, ortamı kontrol et, molaları standartlaştır, semptomları ciddiye al.",
+    minutes:5,
+    updatedAt:"2026-02-20",
+    sections:[
+      {h:"Pratik düzenlemeler", b:[
+        "Gürültülü ortamda sesi yükseltmek yerine daha sakin bir alana geç veya izolasyonu daha iyi bir kulaklık/fit kullan.",
+        "Uzun seansları böl: kısa molalarla kulağa dinlenme alanı aç.",
+        "Ses seviyesini ‘konuşmayı duyabileceğin’ düzeyin altına çekmeyi hedefle."
+      ]},
+      {h:"Erken uyarılar", b:[
+        "Çınlama, dolgunluk hissi, uğultu veya konuşmaları ayırt etmede zorlanma sıklaşıyorsa bunu bir sinyal gibi düşün.",
+        "Belirtiler kalıcılaşıyorsa bir uzmana danışmak en güvenli yoldur."
+      ]}
+    ]
+  },
+  {
+    slug:"anc-gercekten-faydali-mi",
+    title:"Gürültü engelleme (ANC) gerçekten işe yarar mı?",
+    excerpt:"Amaç sesi bastırmak değil; gürültü azalınca gereksiz ses yükseltme eğilimi düşebilir.",
+    minutes:4,
+    updatedAt:"2026-02-20",
+    sections:[
+      {h:"Mantık", b:[
+        "İnsanlar gürültülü ortamda otomatik olarak ses seviyesini artırır.",
+        "ANC, ortam gürültüsünü azaltarak daha düşük sesle dinlemeyi kolaylaştırabilir."
+      ]},
+      {h:"Dikkat", b:[
+        "ANC olması sınırsız süre anlamına gelmez. Süre ve mola hâlâ önemlidir.",
+        "Her ANC aynı performansı vermez; kritik kontrol yine ses seviyesi ve toplam süredir."
+      ]}
+    ]
+  },
+  {
+    slug:"cocuklarda-kulaklik",
+    title:"Çocuklarda kulaklık kullanımı: ebeveynler için",
+    excerpt:"Daha kısa süre, daha düşük seviye, daha sık mola: çocuklarda sınırlar daha kritik.",
+    minutes:5,
+    updatedAt:"2026-02-20",
+    sections:[
+      {h:"Basit kurallar", b:[
+        "Günlük kullanım süresini sınırlı tutmak, düzenli mola vermek ve ses seviyesini düşük tutmak iyi başlangıçtır.",
+        "Çocuk ‘daha aç’ diyorsa önce ortam gürültüsünü azaltmayı veya izolasyonu iyileştirmeyi düşün."
+      ]},
+      {h:"Ne zaman dikkat?", b:[
+        "Çınlama, ağrı, kulakta dolgunluk, sık tekrar eden ‘ne dedin?’ gibi işaretler gözleniyorsa ciddiye almak gerekir.",
+        "Bu durumda bir uzmana danışmak en güvenli seçenektir."
+      ]}
+    ]
+  }
+];
+
+/** =========================
+ *  3) RISK MODELİ
+ *  ========================= */
+function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+function computeRisk(answers){
+  let exposure=0, symptoms=0, behavior=0;
+  const driverMap = new Map(); // text -> weight
+
+  for(const q of QUESTIONS){
+    const chosen = answers[q.id];
+    const opt = q.options.find(o=>o.id===chosen);
+    if(!opt) continue;
+
+    exposure += (opt.exp || 0);
+    symptoms += (opt.sym || 0);
+    behavior += (opt.beh || 0);
+
+    const base = (opt.exp||0)+(opt.sym||0)+(opt.beh||0);
+    (opt.drv||[]).forEach(tag=>{
+      driverMap.set(tag, (driverMap.get(tag)||0) + base);
+    });
+  }
+
+  exposure = clamp(exposure,0,60);
+  symptoms = clamp(symptoms,0,30);
+  behavior = clamp(behavior,0,10);
+  const total = clamp(Math.round(exposure+symptoms+behavior),0,100);
+
+  let category, label, tone;
+  if(total<=24){ category="LOW"; label="Düşük Risk"; tone="ok"; }
+  else if(total<=49){ category="MEDIUM"; label="Orta Risk"; tone="warn"; }
+  else if(total<=74){ category="HIGH"; label="Yüksek Risk"; tone="danger"; }
+  else { category="VERY_HIGH"; label="Çok Yüksek Risk"; tone="danger"; }
+
+  const topDrivers = Array.from(driverMap.entries())
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,3)
+    .map(x=>x[0]);
+
+  const blurb = categoryBlurb(category);
+  const actionsToday = buildActionsToday(total, answers);
+  const plan7 = buildPlan7Days(total);
+  const redFlags = buildRedFlags(answers);
+
+  return { exposure, symptoms, behavior, total, category, label, tone, topDrivers, blurb, actionsToday, plan7, redFlags };
+}
+
+function categoryBlurb(cat){
+  switch(cat){
+    case "LOW": return "Genel alışkanlıkların iyi görünüyor. Yine de süre + ses + ortam üçlüsünü kontrol etmeye devam et.";
+    case "MEDIUM": return "Risk kontrol edilebilir seviyede. Küçük düzenlemelerle skoru hızlıca düşürebilirsin.";
+    case "HIGH": return "Risk yükselmiş. Süreyi azaltmak, sesi düşürmek ve molaları standartlaştırmak kritik.";
+    case "VERY_HIGH": return "Risk çok yüksek. Belirti varsa kulağı dinlendirmek ve bir uzmana danışmak en güvenli yoldur.";
+    default: return "";
+  }
+}
+
+function buildActionsToday(total, answers){
+  const out = [];
+  // Semptom hassasiyet
+  const tinnitus = answers.tinnitus;
+  const fullness = answers.fullness;
+
+  if(tinnitus==="often" || fullness==="often"){
+    out.push("Çınlama/dolgunluk sıklaşıyorsa bugün kulağı dinlendir: mümkünse kulaklık kullanımını minimuma indir.");
+  } else if(total>=50){
+    out.push("Bugün toplam kulaklık süreni düşür: ‘daha az süre + daha düşük ses’ kombinasyonuna odaklan.");
+  }
+
+  out.push("Bugün ses seviyeni bir kademe düşür ve mümkünse daha sessiz ortamda dinlemeyi dene.");
+  out.push("Uzun seansları böl: 45–60 dakikada bir kısa mola hedefle.");
+  out.push("Gürültülü ortamda sesi yükseltmek yerine izolasyonu artır (uygun kulaklık/fit) veya ortamı değiştir.");
+
+  return out.slice(0,4);
+}
+
+function buildPlan7Days(total){
+  const intensity = total>=75 ? 3 : total>=50 ? 2 : total>=25 ? 1 : 0;
+
+  const base = [
+    {day:"Gün 1", items:[
+      "Mevcut alışkanlığını not al: süre + ortam + ses seviyesi.",
+      "Bugün ‘bir kademe daha düşük ses’ uygula."
+    ]},
+    {day:"Gün 2", items:[
+      "Dinlemeyi böl: 45–60 dakikada bir mola dene.",
+      "Gürültülü ortamda dinleme ihtiyacını azalt (rota/alan değişikliği)."
+    ]},
+    {day:"Gün 3", items:[
+      "Kulaklık fit’ini kontrol et (özellikle in-ear). Kötü fit = daha çok ses açma.",
+      "1–2 saatlik “düşük ses bloğu” hedefle."
+    ]},
+    {day:"Gün 4", items:[
+      "Bir gün boyunca ‘arka plan’ dinlemeyi azalt: gerçekten gerektiğinde dinle.",
+      "Uzun seans yok: seansları kısa tut."
+    ]},
+    {day:"Gün 5", items:[
+      "Ortam gürültüsünü azaltan çözümler dene (ANC varsa kullan, yoksa daha sakin alan).",
+      "Mola sonrası sesi yükseltmeden devam et."
+    ]},
+    {day:"Gün 6", items:[
+      "Semptom taraması: çınlama/dolgunluk/konuşma ayırma değişti mi?",
+      "Gereksiz yüksek ses tetikleyicilerini belirle (toplu taşıma, spor salonu vb.)."
+    ]},
+    {day:"Gün 7", items:[
+      "Yeni standartlarını yaz: maksimum süre, mola ritmi, gürültülü ortam kuralı.",
+      "Testi tekrar yapıp gelişimi ölç."
+    ]},
+  ];
+
+  if(intensity>=2){
+    base[0].items.unshift("Bugün toplam süreyi belirgin azalt: ‘daha az süre’ hedefi koy.");
+    base[3].items.push("Gün içinde 1 ‘kulaklıksız blok’ planla.");
+  }
+  if(intensity>=3){
+    base[0].items.unshift("Belirti varsa kulağı dinlendir: zorunlu değilse kulaklık kullanma.");
+    base[6].items.push("Belirtiler sürüyorsa bir uzmana danışmayı planla.");
+  }
+  return base;
+}
+
+function buildRedFlags(answers){
+  const out = [
+    "Kulakta ağrı, basınç hissi veya dinleme sonrası uzun süren uğultu",
+    "Çınlamanın (tinnitus) kalıcı hale gelmesi veya belirgin artması",
+    "Kalabalıkta konuşmaları ayırt etmenin giderek zorlaşması",
+    "Tek kulakta belirgin fark/azalma hissi"
+  ];
+
+  if(answers.tinnitus==="often" || answers.fullness==="often" || answers.speech==="often"){
+    out.unshift("Belirtiler ‘sık’ seviyesindeyse gecikmeden profesyonel değerlendirme almak en güvenli seçenektir.");
+  }
+  return out;
+}
+
+/** =========================
+ *  4) SPA ROUTER (hash routes)
+ *  ========================= */
+const pages = {
+  "/": document.getElementById("page-home"),
+  "/test": document.getElementById("page-test"),
+  "/result": document.getElementById("page-result"),
+  "/knowledge": document.getElementById("page-knowledge"),
+  "/faq": document.getElementById("page-faq"),
+  "/privacy": document.getElementById("page-privacy"),
+  "/terms": document.getElementById("page-terms"),
+};
+
+function setActiveNav(route){
+  const links = document.querySelectorAll('[data-route]');
+  links.forEach(a=>{
+    const r = a.getAttribute("data-route");
+    if(r===route) a.classList.add("active");
+    else a.classList.remove("active");
+  });
+}
+
+function show(route){
+  Object.values(pages).forEach(p=>p.classList.remove("active"));
+  (pages[route] || pages["/"]).classList.add("active");
+  setActiveNav(route);
+}
+
+function getRoute(){
+  const hash = location.hash || "#/";
+  const r = hash.replace("#","") || "/";
+  return r;
+}
+
+window.addEventListener("hashchange", ()=>{
+  const r = getRoute();
+  if(r==="/result"){
+    // result requires stored last
+    renderResultFromStorage();
+  }
+  show(r);
+});
+
+/** =========================
+ *  5) TEST UI
+ *  ========================= */
+const stepPill = document.getElementById("stepPill");
+const progressBar = document.getElementById("progressBar");
+const qTitle = document.getElementById("qTitle");
+const qSubtitle = document.getElementById("qSubtitle");
+const optionsWrap = document.getElementById("options");
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let step = 0;
+let answers = {};
+
+const STORAGE_KEY = "kulaklikRisk.lastResult.v1";
+
+function resetTest(){
+  step = 0;
+  answers = {};
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const total = QUESTIONS.length;
+  const q = QUESTIONS[step];
+
+  stepPill.textContent = `Soru ${step+1} / ${total}`;
+  const prog = Math.round((step/total)*100);
+  progressBar.style.width = prog + "%";
+
+  qTitle.textContent = q.title;
+  qSubtitle.textContent = q.subtitle || "";
+
+  optionsWrap.innerHTML = "";
+  q.options.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.className = "option" + (answers[q.id]===opt.id ? " selected" : "");
+    btn.type = "button";
+    btn.textContent = opt.label;
+    btn.onclick = ()=>{
+      answers[q.id] = opt.id;
+      [...optionsWrap.querySelectorAll(".option")].forEach(x=>x.classList.remove("selected"));
+      btn.classList.add("selected");
+      nextBtn.disabled = false;
+    };
+    optionsWrap.appendChild(btn);
+  });
+
+  nextBtn.disabled = !answers[q.id];
+  nextBtn.textContent = (step < total-1) ? "Devam →" : "Sonucu Gör →";
+}
+
+backBtn.onclick = ()=>{
+  if(step>0){ step--; renderQuestion(); }
+  else location.hash = "#/";
+};
+
+nextBtn.onclick = ()=>{
+  const total = QUESTIONS.length;
+  if(step < total-1){
+    step++; renderQuestion();
+  } else {
+    // finish
+    const risk = computeRisk(answers);
+    const payload = { createdAt: new Date().toISOString(), answers, risk };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    location.hash = "#/result";
+  }
+};
+
+/** =========================
+ *  6) RESULT UI
+ *  ========================= */
+const scoreNum = document.getElementById("scoreNum");
+const scoreLabel = document.getElementById("scoreLabel");
+const scoreTag = document.getElementById("scoreTag");
+const totalBar = document.getElementById("totalBar");
+const breakdownLine = document.getElementById("breakdownLine");
+const scoreBlurb = document.getElementById("scoreBlurb");
+const driversWrap = document.getElementById("drivers");
+const todayActions = document.getElementById("todayActions");
+const planTableBody = document.querySelector("#planTable tbody");
+const redFlagsWrap = document.getElementById("redFlags");
+
+function setTagTone(el, tone){
+  el.classList.remove("ok","warn","danger");
+  if(tone==="ok") el.classList.add("ok");
+  else if(tone==="warn") el.classList.add("warn");
+  else el.classList.add("danger");
+}
+
+function renderResultFromStorage(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+    // no result -> route to test
+    location.hash = "#/test";
+    return;
+  }
+  let payload;
+  try{ payload = JSON.parse(raw); }catch(e){ location.hash="#/test"; return; }
+
+  const risk = payload.risk;
+  // Top area
+  scoreNum.textContent = risk.total;
+  scoreLabel.textContent = risk.label;
+  scoreTag.textContent = risk.label;
+  scoreTag.className = "tag " + risk.tone;
+
+  totalBar.style.width = risk.total + "%";
+  breakdownLine.textContent = `Maruziyet ${risk.exposure}/60 • Belirti ${risk.symptoms}/30 • Davranış ${risk.behavior}/10`;
+  scoreBlurb.textContent = risk.blurb;
+
+  driversWrap.innerHTML = "";
+  const drivers = (risk.topDrivers && risk.topDrivers.length) ? risk.topDrivers : ["Genel kullanım yoğunluğu"];
+  drivers.forEach(d=>{
+    const s = document.createElement("span");
+    s.className = "pill";
+    s.textContent = "⚡ " + d;
+    driversWrap.appendChild(s);
+  });
+
+  todayActions.innerHTML = "";
+  risk.actionsToday.forEach(a=>{
+    const li = document.createElement("li");
+    li.textContent = a;
+    todayActions.appendChild(li);
+  });
+
+  planTableBody.innerHTML = "";
+  risk.plan7.forEach(row=>{
+    const tr = document.createElement("tr");
+
+    const tdDay = document.createElement("td");
+    tdDay.innerHTML = "<strong>"+row.day+"</strong>";
+
+    const tdItems = document.createElement("td");
+    const ul = document.createElement("ul");
+    row.items.forEach(it=>{
+      const li = document.createElement("li");
+      li.textContent = it;
+      ul.appendChild(li);
+    });
+    tdItems.appendChild(ul);
+
+    tr.appendChild(tdDay);
+    tr.appendChild(tdItems);
+    planTableBody.appendChild(tr);
+  });
+
+  redFlagsWrap.innerHTML = "";
+  risk.redFlags.forEach(r=>{
+    const li = document.createElement("li");
+    li.textContent = r;
+    redFlagsWrap.appendChild(li);
+  });
+}
+
+/** =========================
+ *  7) KNOWLEDGE UI
+ *  ========================= */
+const articleList = document.getElementById("articleList");
+const articleView = document.getElementById("articleView");
+const articleTitle = document.getElementById("articleTitle");
+const articleMeta = document.getElementById("articleMeta");
+const articleExcerpt = document.getElementById("articleExcerpt");
+const articleSections = document.getElementById("articleSections");
+
+function renderArticleList(){
+  articleList.innerHTML = "";
+  ARTICLES.forEach(a=>{
+    const box = document.createElement("div");
+    box.className = "card";
+    box.style.padding = "14px";
+    box.style.cursor = "pointer";
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0 0 6px">${a.title}</h3>
+        <span class="pill">⏱️ ${a.minutes} dk • Güncelleme: ${a.updatedAt}</span>
+      </div>
+      <p style="margin:0 0 6px">${a.excerpt}</p>
+      <small>Oku →</small>
+    `;
+    box.onclick = ()=> openArticle(a.slug);
+    articleList.appendChild(box);
+  });
+}
+
+function openArticle(slug){
+  const a = ARTICLES.find(x=>x.slug===slug);
+  if(!a) return;
+
+  articleView.style.display = "block";
+  articleTitle.textContent = a.title;
+  articleMeta.textContent = `⏱️ ${a.minutes} dk • Güncelleme: ${a.updatedAt}`;
+  articleExcerpt.textContent = a.excerpt;
+
+  articleSections.innerHTML = "";
+  a.sections.forEach(sec=>{
+    const wrap = document.createElement("section");
+    wrap.style.marginBottom = "16px";
+    const h = document.createElement("h3");
+    h.textContent = sec.h;
+    h.style.margin = "0 0 8px";
+    wrap.appendChild(h);
+
+    sec.b.forEach(par=>{
+      const p = document.createElement("p");
+      p.textContent = par;
+      p.style.margin = "0 0 10px";
+      wrap.appendChild(p);
+    });
+
+    articleSections.appendChild(wrap);
+  });
+
+  // scroll into view
+  articleView.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/** =========================
+ *  8) BUTTONS / NAV ACTIONS
+ *  ========================= */
+document.getElementById("startTestBtn").onclick = ()=>{ resetTest(); location.hash="#/test"; };
+document.getElementById("goKnowledgeBtn").onclick = ()=>{ location.hash="#/knowledge"; };
+document.getElementById("goFaqBtn").onclick = ()=>{ location.hash="#/faq"; };
+document.getElementById("goTermsBtn").onclick = ()=>{ location.hash="#/terms"; };
+
+document.getElementById("printBtn").onclick = ()=> window.print();
+document.getElementById("restartBtn").onclick = ()=>{ resetTest(); location.hash="#/test"; };
+
+document.getElementById("goKnowledgeFromResult").onclick = ()=> location.hash="#/knowledge";
+document.getElementById("goFaqFromResult").onclick = ()=> location.hash="#/faq";
+
+document.getElementById("goTestFromFaq").onclick = ()=>{ resetTest(); location.hash="#/test"; };
+document.getElementById("goPrivacyFromFaq").onclick = ()=> location.hash="#/privacy";
+
+document.getElementById("goHomeFromPrivacy").onclick = ()=> location.hash="#/";
+document.getElementById("goTermsFromPrivacy").onclick = ()=> location.hash="#/terms";
+
+document.getElementById("goHomeFromTerms").onclick = ()=> location.hash="#/";
+document.getElementById("goTestFromTerms").onclick = ()=>{ resetTest(); location.hash="#/test"; };
+
+document.getElementById("backToArticles").onclick = ()=>{
+  articleView.style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+document.getElementById("goTestFromArticles").onclick = ()=>{ resetTest(); location.hash="#/test"; };
+
+/** =========================
+ *  9) INIT
+ *  ========================= */
+renderArticleList();
+resetTest();
+
+(function initRoute(){
+  const r = getRoute();
+  if(r==="/result") renderResultFromStorage();
+  show(r);
+})();
+</script>
+</body>
+</html>sdd
